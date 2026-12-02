@@ -1,4 +1,3 @@
-// commonMain/data/SumberKegiatanPalsu.kt
 package com.agendaukm.data
 
 import com.agendaukm.model.*
@@ -9,29 +8,13 @@ import kotlinx.coroutines.flow.flow
 // Class penyedia dummy data
 class SumberKegiatanPalsu : Sumber<Kegiatan> {
 
-    // Kumpulan dummy data UKM penyelenggara
     private val ukmBadminton = UKM(2, "UKM Badminton Team", "Ucup", "081234567890")
     private val ukmFutsal = UKM(3, "UKM FUtsal Team", "Galih", "089612345678")
     private val ukmMusik = UKM(4, "UKM Musik", "Jaka", "085398765432")
     private val ukmTari = UKM(5, "UKM Tari", "Juun", "089912345678")
     private val ukmKarate = UKM(6, "UKM Karate Team", "Sopian", "081123456789")
     private val ukmPalsu = UKM(1, "UKM Basket", "Joko", "12345678")
-//    override suspend fun ambil(id: Int): Kegiatan {
-//        delay(1000)
-//        return Kegiatan(
-//            id = id,
-//            namaKegiatan = "Latihan Rutin Basket",
-//            deskripsiKegiatan = "Latihan mingguan persiapan rekrutmen",
-//            tanggalKegiatan = "30 Oktober 2026",
-//            waktuMulai = "19:00 WIB",
-//            waktuSelesai = "21:00 WIB",
-//            ruangan = "GOR ITERA",
-//            ukm = ukmPalsu,
-//            status = StatusKegiatan.Mendatang
-//        )
-//    }
 
-    // Kumpulan dummy data kegiatan
     val semuaKegiatan: List<Kegiatan> = listOf(
         Kegiatan(
             id = 1,
@@ -156,13 +139,16 @@ class SumberKegiatanPalsu : Sumber<Kegiatan> {
         ),
     )
 
-    // Mengambil satu data kegiatan berdasaran ID
+    override suspend fun semua(): List<Kegiatan> {
+        delay(500)
+        return semuaKegiatan
+    }
+
     override suspend fun ambil(id: Int): Kegiatan {
         delay(1000)
         return semuaKegiatan.find { it.id == id } ?: throw NoSuchElementException("Kegiatan dengan ID $id tidak ditemukan!")
     }
 
-    // Memantau perubahan status kegiatan secara realtime dengan flow
     override fun pantau(id: Int): Flow<Kegiatan> = flow {
         val dasar = ambil(id)
         emit(dasar.copy(status = StatusKegiatan.Mendatang))
@@ -172,5 +158,10 @@ class SumberKegiatanPalsu : Sumber<Kegiatan> {
         delay(2000)
 
         emit(dasar.copy(status = StatusKegiatan.Selesai))
+    }
+
+    override suspend fun kirim(baru: Kegiatan): Kegiatan {
+        delay(500)
+        return baru.copy(id = semuaKegiatan.size + 1)
     }
 }

@@ -193,3 +193,17 @@ Praktikum 5 mengimplementasikan sistem navigasi multi-layar menggunakan **JetBra
 2. **Menu Bawah (NavigationBar):** Tiga tab utama (`Beranda`, `Asisten`, `Profil`) dengan fungsi `pindahTab` yang menerapkan `popUpTo` (berbasis `findStartDestination`), `saveState = true`, `launchSingleTop = true`, dan `restoreState = true` untuk mencegah penumpukan `back stack` saat berpindah tab.
 3. **Detail Memuat Sendiri (Self-Loading Detail):** Layar detail menerima `id` kegiatan, lalu menggunakan `DetailViewModel` untuk memantau data secara reaktif dari `PenyimpananAgendaUKM` menggunakan operator `map` dan `stateIn`, menangani tiga kondisi status UI (`Memuat`, `Ada(laporan)`, dan `TidakDitemukan`).
 4. **State Turun, Event Naik:** Composable layar bertindak sebagai stateless atau hanya memancarkan event navigasi (`bukaDetail`, `bukaForm`, `kembali`) ke `App.kt` yang mengontrol penuh perpindahan navigasi via `NavController`.
+
+## Praktikum 6 — Networking REST API dengan Ktor
+
+Praktikum 6 mengimplementasikan pengambilan data dari REST API server sungguhan menggunakan **Ktor Client** di Compose Multiplatform, lengkap dengan pengelolaan 3 kondisi layar (*Memuat*, *Berhasil*, *Gagal*).
+
+### Konfigurasi API
+- **BASE_URL:** `https://6b102708c997849d0c5176e6.mockapi.io/api/agenda-ukm-v1/kegiatan`
+- **Pustaka Networking:** Ktor Client dengan plugin `ContentNegotiation` (`kotlinx.serialization.json`), `HttpTimeout`, dan `expectSuccess = true`.
+
+### Komponen Networking & Repository yang Diterapkan
+1. **DTO & API Client:** `KegiatanDto`, `KegiatanBaruDto`, dan `KegiatanApi` menangani permintaan `GET` dan `POST`.
+2. **Repository Pattern (`SumberKegiatanJaringan`):** Mengimplementasikan interface `Sumber<Kegiatan>` yang menerjemahkan DTO dari server menjadi objek domain aplikasi (`Kegiatan`) menggunakan extension function `keKegiatan()`.
+3. **Tiga Keadaan Layar (`DaftarUiState`):** Menggunakan `sealed interface` (`Memuat`, `Berhasil`, `Gagal`) untuk memastikan transisi state aman dan mencakup seluruh kemungkinan secara eksplisit.
+4. **Penanganan Error & Tombol Coba Lagi:** Exception dari jaringan atau server diterjemahkan melalui fungsi `pesanUntuk(e)` menjadi pesan yang mudah dipahami pengguna, dilengkapi tombol "Coba lagi" pada `DaftarScreen`.

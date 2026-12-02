@@ -6,25 +6,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.agendaukm.data.PenyimpananAgendaUKM
-import com.agendaukm.ui.DaftarKegiatan
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import com.agendaukm.model.Kegiatan
 
 @Composable
-fun LayarDaftar(bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
-    val daftar by PenyimpananAgendaUKM.daftar.collectAsState()
+fun LayarDaftar(semua: List<Kegiatan>, bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = bukaForm) {
-                Icon(Icons.Default.Add, contentDescription = "Buat laporan")
+                Icon(Icons.Default.Add, contentDescription = "Buat kegiatan")
             }
         }
     ) { padding ->
         Box(Modifier.padding(padding)) {
-            DaftarKegiatan(daftar, onPilih = { bukaDetail(it.id) })
+            DaftarKegiatan(semua, onPilih = { bukaDetail(it.id) })
         }
     }
 }

@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -23,6 +24,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.agendaukm.data.KegiatanApi
+import com.agendaukm.data.Sumber
+import com.agendaukm.data.SumberKegiatanJaringan
+import com.agendaukm.data.buatClient
+import com.agendaukm.model.Kegiatan
 import com.agendaukm.nav.RuteAsisten
 import com.agendaukm.nav.RuteBeranda
 import com.agendaukm.nav.RuteDetail
@@ -30,9 +36,10 @@ import com.agendaukm.nav.RuteForm
 import com.agendaukm.nav.RuteProfil
 import com.agendaukm.nav.Tab
 import com.agendaukm.nav.pindahTab
+import com.agendaukm.ui.DaftarScreen
+import com.agendaukm.ui.DaftarViewModel
 import com.agendaukm.ui.DetailViewModel
 import com.agendaukm.ui.FormKegiatanScreen
-import com.agendaukm.ui.LayarDaftar
 import com.agendaukm.ui.LayarDetail
 
 val TAB = listOf(
@@ -43,6 +50,9 @@ val TAB = listOf(
 
 @Composable
 fun App() = MaterialTheme {
+    val sumber: Sumber<Kegiatan> = remember {
+        SumberKegiatanJaringan(KegiatanApi(buatClient()))
+    }
     val nav = rememberNavController()
     Scaffold(
         bottomBar = {
@@ -67,7 +77,9 @@ fun App() = MaterialTheme {
             modifier = Modifier.padding(padding)
         ) {
             composable<RuteBeranda> {
-                LayarDaftar(
+                val vm = viewModel { DaftarViewModel(sumber) }
+                DaftarScreen(
+                    vm = vm,
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
                     bukaForm = { nav.navigate(RuteForm) }
                 )

@@ -1,81 +1,151 @@
 package com.agendaukm.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.agendaukm.model.Kegiatan
 
-// @Composable fungsinya bertugas untuk menggambar ui di layar.
 @Composable
 fun KartuKegiatan(
-    kegiatan: Kegiatan, // meminta data kegiatan apa yang mau digambar
-    onKlik: () -> Unit  // membuat kartu ini siap menerima aksi "diklik"
+    kegiatan: Kegiatan,
+    onKlik: () -> Unit
 ) {
-    // 1. Card ini bagian dari komponen ui tujuannya untuk membuat wadah berbentuk kartu yang punya bayangan tipis
     Card(
-        // MODIFIER atau pengaturane tujuannya untuk mengatur ukuran, jarak, dan interaksi
         modifier = Modifier
-            .fillMaxWidth() // mlebarkan kartu sampai mentok layar HP (kiri ke kanan)
-            .padding(horizontal = 16.dp, vertical = 8.dp) // jarak luar supaya kartu tidak nempel ke pinggir layar
-            .clickable { onKlik() } // Modifier agar kartu bisa merespons saat disentuh/diklik
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .clickable { onKlik() },
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-
-        // 2. LAYOUT ROW (Baris) untuk menyusun isi di dalamnya secara MENYAMPING (Kiri ke Kanan)
-        // tujuannya untuk teks di sebelah kiri, Label Status (warna-warni) di sebelah kanan.
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp), // jarak di dalam kartu agar teks tidak nabrak garis luar
-            verticalAlignment = Alignment.CenterVertically // memastikan posisinya rata tengah (tidak terlalu atas/bawah)
+                .padding(16.dp)
         ) {
-
-            // 3. LAYOUT COLUMN (Kolom): menyusun teks di dalamnya secara ke bawah (atas ke bawah)
-            // tujuannya menumpuk Judul, Nama UKM, dan Waktu ke bawah.
-            Column(
-                // Modifier.weight(1f): Menyuruh kolom teks ini "mengambil semua sisa ruang kosong".
-                // efeknya kolom teks akan melebar, dan otomatis mendorong LabelStatus mentok ke pojok kanan.
-                modifier = Modifier.weight(1f)
+            // Top Row: Status badge & Date
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Teks Judul Kegiatan
-                Text(
-                    text = kegiatan.namaKegiatan,
-                    fontWeight = FontWeight.Bold, // huruf ditebalkan
-                    fontSize = 18.sp              // ukuran huruf dibesarkan
-                )
+                LabelStatus(status = kegiatan.status)
 
-                // spacer untuk memberi jarak spasi kosong ke teks di bawahnya (4.dp)
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // teks Nama UKM  tujuannya untuk menarik data dari class UKM yang ada di modul 2
-                Text(
-                    text = "Penyelenggara: ${kegiatan.ukm.namaUKM}",
-                    fontSize = 14.sp
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // teks waktu tujuannya untuk menggabungkan tanggal dan jam dari class Kegiatan
-                Text(
-                    text = "${kegiatan.tanggalKegiatan} | ${kegiatan.waktuMulai} - ${kegiatan.waktuSelesai}",
-                    fontSize = 12.sp
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.CalendarToday,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = Color(0xFF64748B)
+                    )
+                    Text(
+                        text = kegiatan.tanggalKegiatan,
+                        fontSize = 12.sp,
+                        color = Color(0xFF64748B),
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
 
-            // 4. memanggil komponen LabelStatus
-            // karena dibungkus di dalam Row, labelnya muncul di sebelah kanan Column teks tadi.
-            LabelStatus(status = kegiatan.status)
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Title & UKM Name
+            Text(
+                text = kegiatan.namaKegiatan,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                color = Color(0xFF0F172A)
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = kegiatan.ukm.namaUKM,
+                fontSize = 14.sp,
+                color = Color(0xFF64748B)
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Divider line
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(Color(0xFFE2E8F0))
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Bottom Row: Time info & Arrow button
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Schedule,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = Color(0xFF64748B)
+                    )
+                    Column {
+                        Text(
+                            text = "WAKTU KEGIATAN",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF94A3B8)
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "${kegiatan.waktuMulai} – ${kegiatan.waktuSelesai}",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFF0F172A)
+                        )
+                    }
+                }
+
+                // Chevron / Arrow button in circle
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .background(color = Color(0xFFEFF6FF), shape = CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = "Detail",
+                        modifier = Modifier.size(20.dp),
+                        tint = Color(0xFF2563EB)
+                    )
+                }
+            }
         }
     }
 }

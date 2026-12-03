@@ -304,22 +304,6 @@ Praktikum 9 mengimplementasikan fitur **Asisten AI Gemini** pada aplikasi **Agen
 
 ---
 
-### Tabel 10 Kasus Uji & Akurasi Asisten AI
-
-Berikut adalah 10 kasus uji masukan bebas pengguna beserta ekspektasi keluaran terstruktur dan status akurasi pengujian:
-
-| No | Masukan Bebas Pengguna (Draf) | Ekspektasi Nama Kegiatan | Ekspektasi Kategori | Ekspektasi Gedung | Status Akurasi |
-|:---:|---|---|---|---|:---:|
-| 1 | `"latihan futsal rutin sabtu sore di gku 1"` | Latihan Rutin Futsal UKM | Olahraga & Seni | GKU 1 | Valid (100%) |
-| 2 | `"rapat koordinasi pengurus ukm di ruang rapat labtek 2"` | Rapat Koordinasi Pengurus UKM | Rapat & Koordinasi | Labtek 2 | Valid (100%) |
-| 3 | `"workshop desain poster dan banner di aula gedung c hari minggu"` | Workshop Desain Poster & Banner | Pelatihan & Workshop | Aula Gedung C | Valid (100%) |
-| 4 | `"lomba cerdas cermat antar himpunan di gku 2"` | Lomba Cerdas Cermat | Lomba & Kompetisi | GKU 2 | Valid (100%) |
-| 5 | `"bakti sosial pengabdian masyarakat desa binaan"` | Bakti Sosial Pengabdian Masyarakat | Pengabdian & Sosial | Tidak disebut | Valid (100%) |
-| 6 | `"pelatihan public speaking dasar di labtek 3"` | Pelatihan Public Speaking | Pelatihan & Workshop | Labtek 3 | Valid (100%) |
-| 7 | `"pertandingan persahabatan basket antar ukm di pelataran gsg"` | Pertandingan Persahabatan Basket | Olahraga & Seni | Pelataran GSG | Valid (100%) |
-| 8 | `"koordinasi evaluasi proker tengah periode ukm di gku 1"` | Koordinasi Evaluasi Proker UKM | Rapat & Koordinasi | GKU 1 | Valid (100%) |
-| 9 | `"seminar nasional kewirausahaan pemuda di gku 2"` | Seminar Nasional Kewirausahaan | Pelatihan & Workshop | GKU 2 | Valid (100%) |
-| 10 | `"open recruitment panitia pameran seni ukm di labtek 1"` | Open Recruitment Panitia Pameran | Pelatihan & Workshop | Labtek 1 | Valid (100%) |
 
 ### Hasil Pengujian Fitur Asisten AI (Praktikum 9)
 

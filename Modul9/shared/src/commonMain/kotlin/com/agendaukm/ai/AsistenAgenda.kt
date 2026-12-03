@@ -65,15 +65,19 @@ class AsistenPalsu : AsistenAgenda {
             text.contains("seni") || text.contains("tari") -> Triple("Pentas Seni Budaya", "Olahraga & Seni", "Aula Gedung C")
             text.contains("musik") -> Triple("Workshop Musik Klasik", "Olahraga & Seni", "Labtek 1")
             text.contains("futsal") -> Triple("Latihan Rutin Futsal", "Olahraga & Seni", "Pelataran GSG")
-            text.contains("rapat") -> Triple("Rapat Koordinasi Pengurus UKM", "Rapat & Koordinasi", "GKU 2")
-            else -> Triple("Workshop & Pelatihan UKM", "Pelatihan & Workshop", "GKU 1")
+            text.contains("rapat") || text.contains("koordinasi") || text.contains("sidang") -> Triple("Rapat Koordinasi Pengurus UKM", "Rapat & Koordinasi", "Labtek 2")
+            text.contains("lomba") || text.contains("kompetisi") || text.contains("turnamen") -> Triple("Lomba Antar Himpunan & UKM", "Lomba & Kompetisi", "GKU 2")
+            text.contains("seminar") || text.contains("workshop") || text.contains("pelatihan") || text.contains("kuliah") -> Triple("Workshop Pelatihan Pengembangan Skill", "Pelatihan & Workshop", "GKU 1")
+            text.contains("sosial") || text.contains("baksos") || text.contains("pengabdian") -> Triple("Bakti Sosial Pengabdian Masyarakat", "Pengabdian & Sosial", "Tidak disebut")
+            text.contains("olahraga") || text.contains("senam") || text.contains("badminton") || text.contains("voli") -> Triple("Kegiatan Olahraga Bersama", "Olahraga & Seni", "Pelataran GSG")
+            else -> Triple("Agenda Kegiatan UKM", "Rapat & Koordinasi", "GKU 1")
         }
         return Result.success(
             SaranAgenda(
                 namaKegiatan = nama,
                 kategori = kategori,
                 gedung = gedung,
-                alasan = "Saran disesuaikan dengan gaya jadwal dan agenda UKM."
+                alasan = "Saran disesuaikan dengan analisis kata kunci draf kegiatan."
             )
         )
     }

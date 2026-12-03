@@ -1,0 +1,9 @@
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\src\commonMain\kotlin\com\agendaukm\Greeting.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\src\androidMain\kotlin\com\agendaukm\Platform.android.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\generated\compose\resourceGenerator\kotlin\commonMainResourceAccessors\agendaukm\shared\generated\resources\Drawable0.commonMain.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\generated\compose\resourceGenerator\kotlin\androidMainResourceCollectors\agendaukm\shared\generated\resources\ActualResourceCollectors.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\generated\compose\resourceGenerator\kotlin\commonResClass\agendaukm\shared\generated\resources\Res.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\src\commonMain\kotlin\com\agendaukm\App.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\src\commonMain\kotlin\com\agendaukm\GreetingUtil.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\src\commonMain\kotlin\com\agendaukm\Platform.kt
+C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\generated\compose\resourceGenerator\kotlin\commonMainResourceCollectors\agendaukm\shared\generated\resources\ExpectResourceCollectors.kt

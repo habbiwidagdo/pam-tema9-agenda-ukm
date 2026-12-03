@@ -1,0 +1,30 @@
+-- Membuat tabel KegiatanEntity untuk menyimpan entitas utama kegiatan secara lokal
+CREATE TABLE KegiatanEntity (
+    id INTEGER NOT NULL PRIMARY KEY, -- Identitas unik kegiatan (INTEGER NOT NULL menjadi Long di Kotlin)
+    namaKegiatan TEXT NOT NULL,       -- Nama acara/kegiatan (TEXT NOT NULL menjadi String di Kotlin)
+    deskripsiKegiatan TEXT,           -- Detail acara (nullable TEXT menjadi String? di Kotlin)
+    tanggalKegiatan TEXT NOT NULL,    -- Tanggal pelaksanaan kegiatan
+    waktuMulai TEXT NOT NULL,         -- Waktu mulai pelaksanaan kegiatan
+    waktuSelesai TEXT NOT NULL,       -- Waktu selesai pelaksanaan kegiatan
+    ruangan TEXT NOT NULL,            -- Lokasi atau ruangan tempat kegiatan diselenggarakan
+    namaUKM TEXT NOT NULL,            -- Nama UKM penyelenggara kegiatan
+    penanggungJawab TEXT NOT NULL,    -- Nama penanggung jawab kegiatan
+    kontakPerson TEXT NOT NULL,       -- Nomor kontak person yang dapat dihubungi
+    status TEXT NOT NULL              -- Status kegiatan (misalnya: Mendatang, Berlangsung, Selesai)
+);
+
+-- Query semua: Mengambil seluruh data kegiatan yang tersimpan di database lokal, diurutkan dari ID terbesar/terbaru
+semua:
+SELECT * FROM KegiatanEntity ORDER BY id DESC;
+
+-- Query byId: Mengambil satu data kegiatan berdasarkan ID tertentu
+byId:
+SELECT * FROM KegiatanEntity WHERE id = ?;
+
+-- Query simpan: Menyimpan atau memperbarui (timpa jika ID sudah ada) baris data kegiatan ke dalam database lokal
+simpan:
+INSERT OR REPLACE INTO KegiatanEntity VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Query hapusSemua: Menghapus seluruh baris data kegiatan yang ada pada tabel database lokal
+hapusSemua:
+DELETE FROM KegiatanEntity;

@@ -1,0 +1,4 @@
+com.agendaukm.shared-androidMain-0 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\generated\updated_navigation_xml\androidMain\res
+com.agendaukm.shared-packageAndroidMainResources-1 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\incremental\androidMain\packageAndroidMainResources\merged.dir
+com.agendaukm.shared-packageAndroidMainResources-2 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\incremental\androidMain\packageAndroidMainResources\stripped.dir
+com.agendaukm.shared-packageAndroidMainResources-3 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\packaged_res\androidMain\packageAndroidMainResources\res

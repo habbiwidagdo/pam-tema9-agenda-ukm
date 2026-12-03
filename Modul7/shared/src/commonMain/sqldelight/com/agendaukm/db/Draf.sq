@@ -1,0 +1,25 @@
+-- Membuat tabel DrafEntity untuk menyimpan draf isian form kegiatan secara lokal
+CREATE TABLE DrafEntity (
+    id INTEGER NOT NULL PRIMARY KEY, -- Identitas unik draf (selalu bernilai 1 karena hanya ada 1 draf aktif)
+    namaKegiatan TEXT NOT NULL,       -- Isian nama kegiatan pada draf form
+    deskripsiKegiatan TEXT NOT NULL,  -- Isian deskripsi kegiatan pada draf form
+    tanggalKegiatan TEXT NOT NULL,    -- Isian tanggal kegiatan pada draf form
+    waktuMulai TEXT NOT NULL,         -- Isian waktu mulai pada draf form
+    waktuSelesai TEXT NOT NULL,       -- Isian waktu selesai pada draf form
+    ruangan TEXT NOT NULL,            -- Isian lokasi/ruangan pada draf form
+    namaUKM TEXT NOT NULL,            -- Isian nama UKM pada draf form
+    penanggungJawab TEXT NOT NULL,    -- Isian penanggung jawab pada draf form
+    kontakPerson TEXT NOT NULL        -- Isian kontak person pada draf form
+);
+
+-- Query simpanDraf: Menyimpan atau menimpa (REPLACE) draf form dengan ID 1 secara otomatis
+simpanDraf:
+INSERT OR REPLACE INTO DrafEntity VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Query ambilDraf: Mengambil satu-satunya data draf form yang tersimpan (dengan ID = 1)
+ambilDraf:
+SELECT * FROM DrafEntity WHERE id = 1;
+
+-- Query hapusDraf: Menghapus data draf form dari database setelah form berhasil disimpan/terkirim
+hapusDraf:
+DELETE FROM DrafEntity;

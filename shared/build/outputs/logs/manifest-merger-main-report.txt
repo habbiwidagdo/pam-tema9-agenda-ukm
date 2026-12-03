@@ -1,0 +1,13 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml:2:13-83
+INJECTED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml:2:13-83
+	package
+		INJECTED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml
+	xmlns:android
+		ADDED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml:2:23-81
+uses-sdk
+INJECTED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml reason: use-sdk injection requested
+INJECTED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml
+	android:minSdkVersion
+		INJECTED from C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\shared\build\intermediates\tmp\ProcessLibraryManifest\tempAndroidManifest6490814954268280119.xml

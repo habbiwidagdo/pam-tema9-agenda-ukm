@@ -1,0 +1,7 @@
+com.agendaukm.androidApp-pngs-0 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\build\generated\res\pngs\debug
+com.agendaukm.androidApp-updated_navigation_xml-1 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\build\generated\updated_navigation_xml\debug
+com.agendaukm.androidApp-packageDebugResources-2 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.agendaukm.androidApp-packageDebugResources-3 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.agendaukm.androidApp-debug-4 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\build\intermediates\merged_res\debug\mergeDebugResources
+com.agendaukm.androidApp-debug-5 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\src\debug\res
+com.agendaukm.androidApp-main-6 C:\KUMPULAN TUGAS\SEMS 7\Pengembangan Aplikasi Mobile\Project\androidApp\src\main\res

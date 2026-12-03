@@ -227,8 +227,7 @@ Praktikum 7 mengimplementasikan penyimpanan lokal berbasis database SQLite mengg
 
 | Tampilan Android (Mode Pesawat) |
 | :---: | 
-| <img src="img/prak7-offline-android.png" width="250" alt="Tampilan Mode Pesawat Android" /> | <img src="img/prak7-offline-desktop.png" width="480" alt="Tampilan Mode Pesawat Desktop" /> |
-
+| <img src="img/prak7-ModePesawat-On-android.png" width="250" alt="Tampilan Mode Pesawat Android" /> 
 #### 2. Tampilan Auto-Save & Restorasi Draf Form (Terisi Otomatis Saat Dibuka Ulang)
 
 | Draf Form Tersimpan di Android | Draf Form Tersimpan di Desktop |

@@ -358,3 +358,11 @@ Hasil pengujian menunjukkan seluruh **17 test berhasil dijalankan**, tanpa kegag
 | Hasil Pengujian Gradle JVM |
 |:---:|
 |<img src="docs/screenshots/hasil-pengujian-jvmTest.png" width="700" alt="Hasil Pengujian Gradle JVM" /> |
+
+Status Praktikum 10
+
+Praktikum 10 telah selesai dikerjakan. Seluruh implementasi fitur, konfigurasi Dependency Injection menggunakan Koin, serta pengujian unit dan UI pada aplikasi AgendaUKM telah dilakukan.
+
+Hasil Pengujian: 17 tests, 0 failures, 0 skipped, dengan tingkat keberhasilan 100%.
+
+Status: Selesai.

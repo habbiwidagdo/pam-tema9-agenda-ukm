@@ -1,0 +1,40 @@
+
+-- Membuat tabel untuk menyimpan draf form kegiatan
+CREATE TABLE DrafEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    namaKegiatan TEXT NOT NULL,
+    deskripsiKegiatan TEXT NOT NULL,
+    tanggalKegiatan TEXT NOT NULL,
+    waktuMulai TEXT NOT NULL,
+    waktuSelesai TEXT NOT NULL,
+    ruangan TEXT NOT NULL,
+    namaUKM TEXT NOT NULL,
+    penanggungJawab TEXT NOT NULL,
+    kontakPerson TEXT NOT NULL
+);
+
+-- Menyimpan atau memperbarui draf form
+simpanDraf:
+INSERT OR REPLACE INTO DrafEntity (
+    id,
+    namaKegiatan,
+    deskripsiKegiatan,
+    tanggalKegiatan,
+    waktuMulai,
+    waktuSelesai,
+    ruangan,
+    namaUKM,
+    penanggungJawab,
+    kontakPerson
+)
+VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Mengambil draf yang tersimpan
+ambilDraf:
+SELECT *
+FROM DrafEntity
+WHERE id = 1;
+
+-- Menghapus draf setelah berhasil disimpan
+hapusDraf:
+DELETE FROM DrafEntity;
